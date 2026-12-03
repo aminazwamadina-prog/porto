@@ -1,23 +1,26 @@
 <template>
     <div class="row align-items-center">
-        <div class="col-sm-8 ">
+        <div class="col-sm-8" data-aos="fade-in">
+            <span class="d-flex justify-content-end">[image]</span>
+            <!-- <span class="d-flex justify-content-end">LEFT</span>
             <span class="d-flex justify-content-end">LEFT</span>
-            <span class="d-flex justify-content-end">LEFT</span>
-            <span class="d-flex justify-content-end">LEFT</span>
-            <span class="d-flex justify-content-end">LEFT</span>
+            <span class="d-flex justify-content-end">LEFT</span> -->
         </div>
         <div class="col-sm-4">
-           <h2 class="title-name"> AMINAZWA MADINA</h2>
-            <p class="sub-title">Front-end & Application Developer</p>
+           <h2 class="title-name" data-aos="fade-up"> 
+            <span>AMINAZWA</span>
+             <span>MADINA</span>
+            </h2>
+            <p class="sub-title" data-aos="fade-down">Front-end & Application Developer</p>
 
             <div class="button-action">
-                <button class="btn-icon btn-proyek">
-                    <span class="icon"><i class="bi bi-arrow-right-short"></i></span>
+                <button class="btn-icon btn-proyek" data-aos="fade-right">
                     <span class="text">Lihat Proyek</span>
+                    <span class="icon"><i class="bi bi-arrow-right-short"></i></span>
                 </button>
-                <button class="btn-icon btn-hubungi">
-                    <span class="icon"><i class="bi bi-telephone"></i></span>
+                <button class="btn-icon btn-hubungi" data-aos="fade-left">
                     <span class="text">Hubungi Saya</span>
+                    <span class="icon"><i class="bi bi-telephone"></i></span>
                 </button>
             </div>
         </div>
@@ -31,6 +34,11 @@
   font-style: normal;
   font-size: 6rem;
   line-height: 90%;
+  
+}
+
+.title-name span{
+    display: block;
 }
 
 .sub-title{
@@ -48,61 +56,74 @@
   border-radius:30px;
 }
 
-.button-action{
-    display: flex;
-    gap: 10px;
+.button-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;      /* tinggi sama */
+  gap: 10px;
 }
 
 .btn-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center; /* Memastikan teks pas di tengah saat normal */
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    background: transparent;
-    border: 1px solid #18181B; /* Sesuaikan border tombol Anda */
-    border-radius: 6px;       /* Sesuaikan lengkungan sudut */
-    padding: 10px 20px;       /* Padding seimbang */
-    font-family: inherit;
-    font-size: 1rem;
-    color: #18181B;
-    transition: all 0.3s ease;
-}
-
-.btn-icon .icon {
-    position: absolute;
-    left: 14px;                 /* Posisi akhir ikon saat muncul di dalam tombol */
-    opacity: 0;                 /* Disembunyikan total saat tidak hover */
-    transform: translateX(-10px); /* Efek meluncur dari kiri */
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 180px;          /* lebar sama untuk kedua tombol */
+  height: 44px;              /* tinggi pasti */
+  padding: 0 20px;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid #18181b;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: #18181b;
+  transition: gap 0.3s ease, transform 0.15s ease;
 }
 
 .btn-icon .text {
-    display: inline-block;
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  white-space: nowrap;
 }
 
-/* Saat di-hover */
+.btn-icon .icon {
+  display: inline-flex;
+  align-items: center;
+  max-width: 0;              /* tersembunyi, tidak memakan ruang */
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(-6px);
+  transition: max-width 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.btn-icon .icon i {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.btn-icon:hover {
+  gap: 8px;
+}
+
 .btn-icon:hover .icon {
-    opacity: 1;                 
-    transform: translateX(0);    
-}
-
-.btn-icon:hover .text {
-    transform: translateX(15px); 
+  max-width: 24px;
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .btn-icon:active {
-    transform: scale(0.97);
+  transform: scale(0.97);
 }
 
-.btn-proyek{
-    background-color: black;
-    color: white;
+.btn-proyek {
+  background-color: #18181b;
+  border-color: #18181b;
+  color: #fff;
 }
 
-.btn-hubungi{
+/* .btn-hubungi{
     border: 1px solid black;
-}
+} */
 </style>

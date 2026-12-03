@@ -10,8 +10,10 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "aos": "^2.3.4",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
+    "devicon": "^2.18.0",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },
