@@ -27,12 +27,24 @@
         </div>
       </section>  
 
-       <section id="fourth" class="section fourth">
+      <section id="fourth" class="section fourth">
         <div class="container">
           <FourthSection />
         </div>
       </section>  
+
+      <!-- <section id="fifth" class="section fifth">
+        <div class="container">
+          <FifthSection />
+        </div>
+      </section>   -->
     </main>
+
+    <footer id="fifth" class="footer-wrap">
+      <div class="container">
+        <Footer />
+      </div>
+    </footer>
   </div>
 </template>
 
@@ -42,7 +54,9 @@ import FirstSection from './FirstSection.vue';
 import SecondSection from './SecondSection.vue';
 import ThirdSection from './ThirdSection.vue';
 import FourthSection from './FourthSection.vue';
+import FifthSection from './FifthSection.vue';
 import Nav from './Nav.vue';
+import Footer from './Footer.vue';
 
 const activeSection = ref('first')
 let observer = null
@@ -89,7 +103,7 @@ onUnmounted(() => {
   top: 0;
   z-index: 1000;
   background-color: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* opsional: bayangan tipis saat scroll */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .section {
@@ -104,8 +118,14 @@ onUnmounted(() => {
   width: 100%;                             
 }
 
-.first, .third  { background-color: transparent; }
+.first, .third, .fifth  { background-color: transparent; }
 .second, .fourth { background-color: #890303; color: #fff; }
+
+.footer-wrap {
+  padding: 56px 0 24px;   
+  background: #fff;   
+  scroll-margin-top: var(--nav-h);
+}
 
 @media (max-width: 767px) {
   .page { --section-py: 56px; }

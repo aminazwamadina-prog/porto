@@ -2,9 +2,11 @@
     <h2 class="title-name" data-aos="zoom-out">FEATURED PROJECTS</h2>
 
     <article v-if="featured" class="featured" data-aos="zoom-in-up">
-      <img :src="featured.image" :alt="featured.title" class="featured-img" loading="lazy" />
+      <div class="thumb-featured">
+        <img :src="featured.image" :alt="featured.title" class="featured-img" loading="lazy" />
+      </div>
       <div class="featured-body">
-        <span class="eyebrow" >Proyek Unggulan</span>
+        <span class="eyebrow">Proyek Unggulan</span>
         <h3>{{ featured.title }}</h3>
         <p>{{ featured.summary }}</p>
         <ul class="highlights">
@@ -15,7 +17,6 @@
       </div>
     </article>
 
-    <!-- Grid -->
     <div class="grid">
       <article v-for="p in others" :key="p.slug" class="card" data-aos="fade-up-right">
         <div class="thumb">
@@ -63,14 +64,23 @@ const projects = [
   },
   {
     slug: 'simpati',
-    // featured: true,
     title: 'Sistem Inventaris & Mutasi Aset',
     summary: 'Aplikasi pengelolaan Inventaris dan pemantauan perpindahan Aset.',
     image: '/proyek/simpati.png',
-
     role: 'Frontend Developer',
     tags: ['HTML', 'Javascript', 'CSS', 'Google Apps Script', 'Google Spreadsheet'],
     highlights: ['Penggunaan platform Google Apps Script', 'CRUD'],
+    demo: null,
+    repo: null,
+  },
+  {
+    slug: 'landingpage',
+    title: 'Landing Page',
+    summary: 'Website landing page perusahaan.',
+    image: '/proyek/landing_page.png',
+    role: 'Frontend Developer',
+    tags: ['Astro.js', 'Directus', 'Bootstrap'],
+    highlights: ['Penggunaan Headless CMS', 'Content Management'],
     demo: null,
     repo: null,
   },
@@ -100,16 +110,55 @@ const others = computed(() => projects.filter((p) => !p.featured))
 }
 
 .featured { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; margin-bottom: 40px; }
-.featured-img { width: 100%; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+
+.thumb-featured {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f4f4f5; 
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  padding: 12px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  overflow: hidden;
+}
+
+.featured-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  border-radius: 8px;
+}
+
 .eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
 .highlights { padding-left: 1.1rem; margin: 10px 0; }
 
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .card { border-radius: 14px; overflow: hidden; background: #fff; color: #18181b; border: 1px solid #e5e5e5; transition: transform .2s, box-shadow .2s; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.15); }
-.thumb { position: relative; aspect-ratio: 16 / 9; background: #f1f1f1; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.badge-live { position: absolute; top: 10px; left: 10px; padding: 2px 10px; border-radius: 999px; background: #16a34a; color: #fff; font-size: .7rem; font-weight: 600; }
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #f4f4f5;
+  border-bottom: 1px solid #e4e4e7;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  border-radius: 6px;
+}
+
+.badge-live { position: absolute; top: 10px; left: 10px; padding: 2px 10px; border-radius: 999px; background: #16a34a; color: #fff; font-size: .7rem; font-weight: 600; z-index: 2; }
 .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .card-body h4 { margin: 0; font-size: 1rem; }
 .card-body p { margin: 0; font-size: .85rem; opacity: .8; }

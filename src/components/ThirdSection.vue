@@ -81,7 +81,7 @@ const groups = [
 
 .skill-groups {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);   /* tiga kategori berjajar */
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
